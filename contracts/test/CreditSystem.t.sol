@@ -50,7 +50,7 @@ contract CreditSystemTest is Test {
 
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(IUSDs.creditsPerToken.selector),
+            abi.encodeWithSelector(IUSDs.rebasingCreditsPerToken.selector),
             abi.encode(CREDITS_PER_TOKEN)
         );
 

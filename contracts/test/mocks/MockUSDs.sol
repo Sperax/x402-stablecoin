@@ -87,7 +87,7 @@ contract MockUSDs is ERC20 {
      * @return Current credits per token rate
      * @dev Real USDs uses this for internal balance tracking
      */
-    function creditsPerToken() external view returns (uint256) {
+    function rebasingCreditsPerToken() external view returns (uint256) {
         return _creditsPerToken;
     }
     

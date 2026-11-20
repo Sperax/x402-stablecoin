@@ -172,7 +172,7 @@ contract X402Subscription is
         if (amount == 0) revert InvalidAmount();
 
         // Get current credits per token for accurate tracking
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
 
         // Transfer USDs from subscriber
         IERC20(USDS).safeTransferFrom(msg.sender, address(this), amount);
@@ -194,7 +194,7 @@ contract X402Subscription is
         if (amount > balance) revert InvalidAmount();
 
         // Calculate credits to remove
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 creditsToRemove = amount * creditsPerToken;
 
         _depositCredits[msg.sender] -= creditsToRemove;
@@ -214,7 +214,7 @@ contract X402Subscription is
         uint256 credits = _depositCredits[subscriber];
         if (credits == 0) return 0;
 
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         return credits / creditsPerToken;
     }
 
@@ -403,7 +403,7 @@ contract X402Subscription is
         uint256 recipientAmount = sub.amount - keeperReward;
 
         // Deduct from subscriber's deposit
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 creditsToDeduct = sub.amount * creditsPerToken;
         _depositCredits[sub.subscriber] -= creditsToDeduct;
         deposits[sub.subscriber] = balance - sub.amount;
@@ -468,7 +468,7 @@ contract X402Subscription is
             uint256 recipientAmount = sub.amount - keeperReward;
 
             // Deduct from deposit
-            uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+            uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
             uint256 creditsToDeduct = sub.amount * creditsPerToken;
             _depositCredits[sub.subscriber] -= creditsToDeduct;
             deposits[sub.subscriber] = balance - sub.amount;

@@ -5,12 +5,12 @@
  */
 
 import type { Address, PublicClient } from 'viem';
-import { createPublicClient, http } from 'viem';
-import { arbitrum } from 'viem/chains';
+import { createPublicClient, http, parseUnits, parseEventLogs, erc20Abi } from 'viem';
+import { arbitrum, arbitrumSepolia } from 'viem/chains';
 import type { PaymentRequest, X402Chain, X402Token } from '../types';
 import { X402Error, X402ErrorCode } from '../types';
 import { HTTP402Handler } from './handler';
-import { NETWORKS } from '../constants';
+import { NETWORKS, TOKENS } from '../constants';
 
 /**
  * Express Request type (minimal)
@@ -100,9 +100,11 @@ export function createPaymentGate(config: PaymentGateConfig) {
   // Create public client for verification
   const networkConfig = NETWORKS[chain];
   const publicClient = createPublicClient({
-    chain: chain === 'arbitrum' ? arbitrum : arbitrum,
+    chain: chain === 'arbitrum-sepolia' ? arbitrumSepolia : arbitrum,
     transport: http(networkConfig.rpcUrl),
   });
+
+  const usedProofs = new Set<string>();
 
   return async function paymentGateMiddleware(
     req: ExpressRequest,
@@ -111,14 +113,13 @@ export function createPaymentGate(config: PaymentGateConfig) {
   ) {
     // Check for payment proof in headers
     const paymentProof = getHeader(req, 'x-payment-proof');
-    const paymentToken = getHeader(req, 'x-payment-token');
 
     if (paymentProof) {
       try {
         // Verify the payment
         const paymentRequest: PaymentRequest = {
           amount,
-          token: (paymentToken as X402Token) ?? token,
+          token,
           chain,
           recipient,
           resource: resource ?? req.path ?? req.originalUrl,
@@ -129,7 +130,18 @@ export function createPaymentGate(config: PaymentGateConfig) {
         if (verifyPayment) {
           isValid = await verifyPayment(paymentProof, paymentRequest);
         } else {
-          isValid = await verifyPaymentOnChain(publicClient, paymentProof, recipient);
+          const tokenConfig = TOKENS[chain][token];
+          const proofKey = paymentProof.toLowerCase();
+          if (tokenConfig && !usedProofs.has(proofKey)) {
+            isValid = await verifyPaymentOnChain(
+              publicClient,
+              paymentProof,
+              recipient,
+              tokenConfig.address,
+              parseUnits(amount, tokenConfig.decimals)
+            );
+            if (isValid) usedProofs.add(proofKey);
+          }
         }
 
         if (isValid) {
@@ -209,24 +221,32 @@ export function extractPaymentInfo() {
 async function verifyPaymentOnChain(
   publicClient: PublicClient,
   txHash: string,
-  expectedRecipient: Address
+  expectedRecipient: Address,
+  tokenAddress: Address,
+  minAmount: bigint
 ): Promise<boolean> {
   try {
     const receipt = await publicClient.getTransactionReceipt({
       hash: txHash as `0x${string}`,
     });
 
-    if (!receipt || receipt.status === 'reverted') {
+    if (!receipt || receipt.status !== 'success') {
       return false;
     }
 
-    const tx = await publicClient.getTransaction({
-      hash: txHash as `0x${string}`,
+    // Require an ERC-20 Transfer of the configured token to the recipient covering the price
+    const transfers = parseEventLogs({
+      abi: erc20Abi,
+      eventName: 'Transfer',
+      logs: receipt.logs,
     });
 
-    // Basic verification: check transaction was successful and to expected recipient
-    // For more detailed verification (amount, token), parse logs
-    return receipt.status === 'success' && tx.to?.toLowerCase() === expectedRecipient.toLowerCase();
+    return transfers.some(
+      (log) =>
+        log.address.toLowerCase() === tokenAddress.toLowerCase() &&
+        log.args.to.toLowerCase() === expectedRecipient.toLowerCase() &&
+        log.args.value >= minAmount
+    );
   } catch {
     return false;
   }

@@ -4,7 +4,7 @@ pragma solidity ^0.8.20;
 import "forge-std/Test.sol";
 import "../src/X402CreditSystem.sol";
 import "../src/ToolRegistry.sol";
-import "../mocks/MockUSDs.sol";
+import "./mocks/MockUSDs.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 /**
@@ -57,7 +57,7 @@ contract CreditSystemYieldTest is Test {
         
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(1e18)
         );
 
@@ -128,7 +128,7 @@ contract CreditSystemYieldTest is Test {
         // So balance increases by ~5.26%
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.95e18) // 5% yield
         );
         
@@ -171,7 +171,7 @@ contract CreditSystemYieldTest is Test {
         // ACT: Simulate 10% yield
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.9e18) // 10% yield (creditsPerToken decreased by 10%)
         );
         
@@ -208,7 +208,7 @@ contract CreditSystemYieldTest is Test {
         // Simulate 5% yield
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.95e18)
         );
         
@@ -258,7 +258,7 @@ contract CreditSystemYieldTest is Test {
         // Simulate 10% yield
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.9e18)
         );
         
@@ -308,7 +308,7 @@ contract CreditSystemYieldTest is Test {
         // Simulate yield so balance > deposit
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.9e18) // 10% yield
         );
         
@@ -368,7 +368,7 @@ contract CreditSystemYieldTest is Test {
         // ACT: Simulate additional yield
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.95e18) // 5% yield
         );
         
@@ -432,7 +432,7 @@ contract CreditSystemYieldTest is Test {
         // ACT: Simulate negative yield (creditsPerToken increases)
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(1.05e18) // 5% negative yield
         );
         
@@ -466,7 +466,7 @@ contract CreditSystemYieldTest is Test {
         // ACT: Simulate 10% yield
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(0.9e18)
         );
         
@@ -516,7 +516,7 @@ contract CreditSystemYieldTest is Test {
         uint256 newCreditsPerToken = (1e18 * 10000) / (10000 + yieldBps);
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(newCreditsPerToken)
         );
         

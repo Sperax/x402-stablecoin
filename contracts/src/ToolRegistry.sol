@@ -165,7 +165,7 @@ contract ToolRegistry is
         if (!supportedTokens[token]) revert NotAllowed();
 
         bytes32 toolId = _getToolId(name);
-        if (_tools[toolId].active) revert NotAllowed(); // Tool already exists
+        if (_tools[toolId].developer != address(0)) revert NotAllowed(); // Name taken (active or deactivated)
 
         _tools[toolId] = ToolInfo({
             developer: developer,

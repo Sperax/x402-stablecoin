@@ -97,7 +97,7 @@ export const TOKENS: Record<X402Chain, Partial<Record<X402Token, TokenConfig>>> 
       decimals: 18,
       name: 'Sperax USD',
       symbol: 'USDs',
-      supportsEIP3009: true,
+      supportsEIP3009: false,
     },
     USDC: {
       address: '0xaf88d065e77c8cC2239327C5EDb3A432268e5831' as Address,
@@ -134,7 +134,7 @@ export const TOKENS: Record<X402Chain, Partial<Record<X402Token, TokenConfig>>> 
       decimals: 18,
       name: 'Test Sperax USD',
       symbol: 'USDs',
-      supportsEIP3009: true,
+      supportsEIP3009: false,
     },
     USDC: {
       address: '0x0000000000000000000000000000000000000000' as Address, // Deploy for testnet

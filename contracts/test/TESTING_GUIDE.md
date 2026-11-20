@@ -245,7 +245,7 @@ contract MockUSDs is ERC20 {
     }
     
     /// @notice Get credits per token for yield calculations
-    function creditsPerToken() external view returns (uint256) {
+    function rebasingCreditsPerToken() external view returns (uint256) {
         return _creditsPerToken;
     }
     
@@ -278,7 +278,7 @@ function setUp() public {
     // Mock creditsPerToken for yield calculations
     vm.mockCall(
         USDS,
-        abi.encodeWithSelector(IUSDs.creditsPerToken.selector),
+        abi.encodeWithSelector(IUSDs.rebasingCreditsPerToken.selector),
         abi.encode(1e18)
     );
     
@@ -817,7 +817,7 @@ function _mockUSDs() internal {
     );
     vm.mockCall(
         USDS,
-        abi.encodeWithSelector(IUSDs.creditsPerToken.selector),
+        abi.encodeWithSelector(IUSDs.rebasingCreditsPerToken.selector),
         abi.encode(1e18)
     );
 }

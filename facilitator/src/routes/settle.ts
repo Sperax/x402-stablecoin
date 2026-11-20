@@ -5,7 +5,7 @@
  */
 
 import { Router, type Request, type Response } from 'express';
-import type { Address } from 'viem';
+import { parseUnits, type Address } from 'viem';
 import type { USdsService } from '../services/usds.js';
 import type { PaymentCache } from '../services/cache.js';
 import type { SettleRequest, SettleResponse, ErrorResponse, EIP3009Authorization } from '../types.js';
@@ -80,6 +80,36 @@ export function createSettleRouter(
       return res.status(400).json({
         error: 'Gasless settlements only support USDs token',
         code: 'UNSUPPORTED_TOKEN',
+      } satisfies ErrorResponse);
+    }
+
+    // The authorization must pay the recipient and cover the price
+    let requiredValue: bigint;
+    let authorizedValue: bigint;
+    try {
+      requiredValue = parseUnits(paymentRequest.price, 18);
+      authorizedValue = BigInt(authorization.value);
+    } catch {
+      return res.status(400).json({
+        error: 'Invalid price or authorization value',
+        code: 'INVALID_AMOUNT',
+      } satisfies ErrorResponse);
+    }
+
+    if (
+      typeof paymentRequest.recipient !== 'string' ||
+      authorization.to.toLowerCase() !== paymentRequest.recipient.toLowerCase()
+    ) {
+      return res.status(400).json({
+        error: 'Authorization recipient does not match payment request',
+        code: 'RECIPIENT_MISMATCH',
+      } satisfies ErrorResponse);
+    }
+
+    if (authorizedValue < requiredValue) {
+      return res.status(400).json({
+        error: 'Authorization value is less than the payment price',
+        code: 'INSUFFICIENT_AMOUNT',
       } satisfies ErrorResponse);
     }
 

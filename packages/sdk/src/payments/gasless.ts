@@ -236,18 +236,14 @@ export class GaslessPayment {
   ): Promise<boolean> {
     const tokenConfig = this.getTokenConfig(token);
 
-    try {
-      const used = await this.publicClient.readContract({
-        address: tokenConfig.address,
-        abi: EIP3009_ABI,
-        functionName: 'authorizationState',
-        args: [authorizer, nonce],
-      });
-      return used as boolean;
-    } catch {
-      // If method doesn't exist, assume not used
-      return false;
-    }
+    // Fail closed: a read error (RPC failure, token without EIP-3009) must not read as "unused"
+    const used = await this.publicClient.readContract({
+      address: tokenConfig.address,
+      abi: EIP3009_ABI,
+      functionName: 'authorizationState',
+      args: [authorizer, nonce],
+    });
+    return used as boolean;
   }
 
   /**

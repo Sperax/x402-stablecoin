@@ -5,7 +5,7 @@
  */
 
 import { Router, type Request, type Response } from 'express';
-import type { Address } from 'viem';
+import { parseUnits, type Address } from 'viem';
 import type { ArbitrumClient } from '../services/arbitrum.js';
 import type { PaymentCache } from '../services/cache.js';
 import type { VerifyRequest, VerifyResponse, ErrorResponse } from '../types.js';
@@ -73,7 +73,12 @@ export function createVerifyRouter(
     try {
       // Check cache first
       const cached = paymentCache.get(txHash);
-      if (cached?.verified) {
+      const cacheMatches =
+        cached?.verified === true &&
+        cached.to?.toLowerCase() === paymentRequest.recipient.toLowerCase() &&
+        cached.token === paymentRequest.token &&
+        isAmountCovered(cached.amount, paymentRequest.price);
+      if (cached && cacheMatches) {
         logger.info('Payment verified (cached)', { txHash });
         return res.json({
           verified: true,
@@ -134,4 +139,12 @@ export function createVerifyRouter(
   });
 
   return router;
+}
+
+function isAmountCovered(cachedAmount: string, requiredAmount: string): boolean {
+  try {
+    return parseUnits(cachedAmount, 18) >= parseUnits(requiredAmount, 18);
+  } catch {
+    return false;
+  }
 }

@@ -2,9 +2,9 @@
 pragma solidity ^0.8.20;
 
 import "forge-std/Test.sol";
-import "../src/ToolRegistry.sol";
-import "../src/X402CreditSystem.sol";
-import "../src/X402PaymentChannel.sol";
+import "../../src/ToolRegistry.sol";
+import "../../src/X402CreditSystem.sol";
+import "../../src/X402PaymentChannel.sol";
 import "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol";
 
 /**
@@ -28,6 +28,17 @@ contract MaliciousReentrancyToken {
     function disableAttack() external {
         shouldAttack = false;
     }
+
+    /// @dev Re-enter the target and bubble up its revert so a blocked
+    ///      reentrant call fails the outer transaction instead of being swallowed.
+    function _reenter() internal {
+        (bool success, bytes memory reason) = target.call(attackData);
+        if (!success) {
+            assembly {
+                revert(add(reason, 32), mload(reason))
+            }
+        }
+    }
     
     function mint(address to, uint256 amount) external {
         balanceOf[to] += amount;
@@ -40,9 +51,7 @@ contract MaliciousReentrancyToken {
     
     function transferFrom(address from, address to, uint256 amount) external returns (bool) {
         if (shouldAttack) {
-            // Attempt reentrancy during transfer
-            (bool success, ) = target.call(attackData);
-            // We don't care if it fails, we're testing protection
+            _reenter();
         }
         
         balanceOf[from] -= amount;
@@ -52,7 +61,7 @@ contract MaliciousReentrancyToken {
     
     function transfer(address to, uint256 amount) external returns (bool) {
         if (shouldAttack) {
-            (bool success, ) = target.call(attackData);
+            _reenter();
         }
         
         balanceOf[msg.sender] -= amount;
@@ -123,7 +132,7 @@ contract ReentrancyTest is Test {
         );
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(bytes4(keccak256("creditsPerToken()"))),
+            abi.encodeWithSelector(bytes4(keccak256("rebasingCreditsPerToken()"))),
             abi.encode(1e18)
         );
         

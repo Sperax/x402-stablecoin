@@ -7,12 +7,12 @@
 /**
  * Sperax Protocol Client
  * 
- * Sperax USDs is an auto-yield, over-collateralized stablecoin on BSC
+ * Sperax USDs is an auto-yield, over-collateralized stablecoin on Arbitrum One
  * 
  * Contracts:
  * - USDs Token: 0xD74f5255D557944cf7Dd0E45FF521520002D5748
- * - Vault: 0x8EC1877698ACF262Fe8Ad8a295ad94D6ea258988
- * - SPA Token: 0x6c9C3c9B3e6e0e3F7B0C91c36E1D3b4e2d8e2E1E
+ * - Vault: 0x6Bbc476Ee35CBA9e9c3A59fc5b10d7a0BC6f74Ca
+ * - SPA Token: 0x5575552988A3A80504bBaeB1311674fCFd40aD4B
  * 
  * Key Features:
  * - Auto-rebasing stablecoin (yield auto-compounded)
@@ -72,11 +72,11 @@ const ERC20_ABI = [
     'function symbol() external view returns (string)',
 ];
 
-// Sperax contract addresses on BSC
+// Sperax contract addresses (USDs and SPA on Arbitrum One; the other token addresses below are BSC and are not valid on Arbitrum)
 export const SPERAX_ADDRESSES = {
     USDS: '0xD74f5255D557944cf7Dd0E45FF521520002D5748',
-    VAULT: '0x8EC1877698ACF262Fe8Ad8a295ad94D6ea258988',
-    SPA: '0x6c9C3c9B3e6e0e3F7B0C91c36E1D3b4e2d8e2E1E',
+    VAULT: '0x6Bbc476Ee35CBA9e9c3A59fc5b10d7a0BC6f74Ca',
+    SPA: '0x5575552988A3A80504bBaeB1311674fCFd40aD4B',
     USDT: '0x55d398326f99059fF775485246999027B3197955',
     BUSD: '0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56',
     USDC: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',

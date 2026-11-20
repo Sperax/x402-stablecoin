@@ -159,7 +159,7 @@ Pay-as-you-go subscriptions that auto-renew with yield earnings.
 | Contract | Address |
 |----------|---------|
 | USDs Token | `0xD74f5255D557944cf7Dd0E45FF521520002D5748` |
-| Sperax Vault | `0x8EC1877698ACF262Fe8Ad8a295ad94D6ea258988` |
+| Sperax Vault | `0x6Bbc476Ee35CBA9e9c3A59fc5b10d7a0BC6f74Ca` |
 | Revenue Splitter | *Deploy your own* |
 
 ### Arbitrum Sepolia (Testnet)

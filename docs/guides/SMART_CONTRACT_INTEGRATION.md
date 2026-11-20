@@ -558,7 +558,7 @@ interface IUSDs {
     );
     
     // Current credits per token (increases with rebases)
-    function creditsPerToken() external view returns (uint256);
+    function rebasingCreditsPerToken() external view returns (uint256);
     
     // Opt-in to receive rebases (contracts must call this)
     function rebaseOptIn() external;
@@ -581,7 +581,7 @@ contract RebasingAwareContract {
     
     function deposit(uint256 amount) external {
         // Convert amount to credits
-        uint256 creditsPerToken = usds.creditsPerToken();
+        uint256 creditsPerToken = usds.rebasingCreditsPerToken();
         uint256 credits = amount * creditsPerToken;
         
         // Track in credits
@@ -593,7 +593,7 @@ contract RebasingAwareContract {
     
     function getBalance(address user) external view returns (uint256) {
         // Convert credits back to tokens (includes yield)
-        uint256 creditsPerToken = usds.creditsPerToken();
+        uint256 creditsPerToken = usds.rebasingCreditsPerToken();
         return depositCredits[user] / creditsPerToken;
     }
     
@@ -717,7 +717,7 @@ struct ToolInfo {
 // BAD: Multiple calls
 const balance = await usds.balanceOf(address);
 const credits = await usds.creditBalanceOf(address);
-const rate = await usds.creditsPerToken();
+const rate = await usds.rebasingCreditsPerToken();
 
 // GOOD: Use multicall
 const results = await publicClient.multicall({

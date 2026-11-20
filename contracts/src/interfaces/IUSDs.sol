@@ -45,7 +45,7 @@ interface IUSDs is IERC20 {
     /**
      * @notice Get the credits balance of an account
      * @dev Internal credits are used to calculate actual balance
-     * Balance = credits / creditsPerToken
+     * Balance = credits / rebasingCreditsPerToken
      * @param _account The account to query
      * @return The credits balance
      */
@@ -55,7 +55,7 @@ interface IUSDs is IERC20 {
      * @notice Get the current credits per token ratio
      * @return The global credits per token value
      */
-    function creditsPerToken() external view returns (uint256);
+    function rebasingCreditsPerToken() external view returns (uint256);
 
     /**
      * @notice Trigger yield distribution (rebase)

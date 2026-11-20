@@ -642,6 +642,10 @@ contract X402PaymentChannel is
     function _finalizeChannel(bytes32 channelId, uint256 recipientAmount) internal {
         Channel storage channel = channels[channelId];
 
+        if (recipientAmount < channel.withdrawn || recipientAmount > channel.deposit) {
+            revert InvalidAmount();
+        }
+
         channel.state = ChannelState.Closed;
 
         uint256 senderAmount = channel.deposit - recipientAmount;

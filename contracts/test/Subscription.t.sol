@@ -27,7 +27,7 @@ contract SubscriptionTest is Test {
     uint256 public constant SUBSCRIPTION_AMOUNT = 10e18; // 10 USDs per interval
     uint256 public constant INTERVAL = 1 days;
 
-    // Mock creditsPerToken (1:1 for simplicity)
+    // Mock rebasingCreditsPerToken (1:1 for simplicity)
     uint256 public constant CREDITS_PER_TOKEN = 1e18;
 
     // Events
@@ -64,10 +64,10 @@ contract SubscriptionTest is Test {
             abi.encode()
         );
 
-        // Mock creditsPerToken
+        // Mock rebasingCreditsPerToken
         vm.mockCall(
             USDS,
-            abi.encodeWithSelector(IUSDs.creditsPerToken.selector),
+            abi.encodeWithSelector(IUSDs.rebasingCreditsPerToken.selector),
             abi.encode(CREDITS_PER_TOKEN)
         );
     }

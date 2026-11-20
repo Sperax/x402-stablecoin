@@ -173,6 +173,13 @@ export class HTTP402Handler {
   }
 
   /**
+   * Escape a value for use inside a quoted header parameter
+   */
+  private static quote(value: string): string {
+    return value.replace(/[\r\n]/g, ' ').replace(/(["\\])/g, '\\$1');
+  }
+
+  /**
    * Build WWW-Authenticate header from payment request
    */
   private static buildAuthHeader(request: PaymentRequest): string {
@@ -183,7 +190,7 @@ export class HTTP402Handler {
     ];
 
     if (request.resource) {
-      parts.push(`resource="${request.resource}"`);
+      parts.push(`resource="${HTTP402Handler.quote(request.resource)}"`);
     }
 
     if (request.deadline) {
@@ -191,11 +198,11 @@ export class HTTP402Handler {
     }
 
     if (request.reference) {
-      parts.push(`reference="${request.reference}"`);
+      parts.push(`reference="${HTTP402Handler.quote(request.reference)}"`);
     }
 
     if (request.description) {
-      parts.push(`description="${request.description}"`);
+      parts.push(`description="${HTTP402Handler.quote(request.description)}"`);
     }
 
     return parts.join(' ');

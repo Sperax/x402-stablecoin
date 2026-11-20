@@ -28,7 +28,7 @@ export const TOKEN_CONFIGS: Record<string, TokenConfig> = {
     address: '0xD74f5255D557944cf7Dd0E45FF521520002D5748' as Address,
     decimals: 18,
     name: 'Sperax USD',
-    supportsEIP3009: true,
+    supportsEIP3009: false,
   },
   USDC: {
     address: '0xaf88d065e77c8cC2239327C5EDb3A432268e5831' as Address,

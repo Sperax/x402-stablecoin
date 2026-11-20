@@ -5,10 +5,38 @@
  */
 
 import { Router, type Request, type Response } from 'express';
+import { erc20Abi, formatUnits, isAddressEqual, parseEventLogs, type TransactionReceipt } from 'viem';
 import type { PaymentCache } from '../services/cache.js';
-import type { ArbitrumClient } from '../services/arbitrum.js';
-import type { PaymentStatus, ErrorResponse } from '../types.js';
+import { TOKEN_CONFIGS, type ArbitrumClient } from '../services/arbitrum.js';
+import type { PaymentStatus, PaymentToken, ErrorResponse } from '../types.js';
 import { logger } from '../middleware/logger.js';
+
+interface DecodedTransfer {
+  amount: string;
+  token: PaymentToken;
+  to: `0x${string}`;
+}
+
+/**
+ * Decode the first ERC-20 Transfer emitted by a supported payment token.
+ */
+function decodeTokenTransfer(receipt: TransactionReceipt): DecodedTransfer | null {
+  const transfers = parseEventLogs({ abi: erc20Abi, eventName: 'Transfer', logs: receipt.logs });
+  for (const log of transfers) {
+    const entry = Object.entries(TOKEN_CONFIGS).find(([, config]) =>
+      isAddressEqual(config.address, log.address)
+    );
+    if (entry) {
+      const [token, config] = entry;
+      return {
+        amount: formatUnits(log.args.value, config.decimals),
+        token: token as PaymentToken,
+        to: log.args.to,
+      };
+    }
+  }
+  return null;
+}
 
 /**
  * Create payments router
@@ -59,15 +87,26 @@ export function createPaymentsRouter(
         } satisfies ErrorResponse);
       }
 
+      const transfer = decodeTokenTransfer(receipt);
+      if (!transfer) {
+        return res.status(404).json({
+          error: 'Transaction contains no supported token transfer',
+          code: 'PAYMENT_NOT_FOUND',
+          txHash,
+        } satisfies ErrorResponse);
+      }
+
       // Build status from on-chain data
       const status: PaymentStatus & { age: number; cached: boolean } = {
         txHash,
-        verified: receipt.status === 'success',
+        // Without the original payment request there is no expected recipient
+        // or price to check against, so an uncached receipt is never "verified".
+        verified: false,
         settled: receipt.status === 'success',
-        amount: '0', // Would need to parse logs to get amount
-        token: 'USDs', // Assume USDs
+        amount: transfer.amount,
+        token: transfer.token,
         from: receipt.from,
-        to: receipt.to || undefined,
+        to: transfer.to,
         timestamp: Date.now(),
         blockNumber: Number(receipt.blockNumber),
         age: 0,

@@ -184,7 +184,7 @@ contract X402CreditSystem is
         uint256 totalCredits = amount + bonusCredits;
 
         // Track USDs credits for rebasing
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCredits = amount * creditsPerToken;
         _usdsCredits[msg.sender] += usdsCredits;
 
@@ -222,7 +222,7 @@ contract X402CreditSystem is
 
         uint256 totalCredits = amount + bonusCredits;
 
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCredits = amount * creditsPerToken;
         _usdsCredits[recipient] += usdsCredits;
 
@@ -272,7 +272,7 @@ contract X402CreditSystem is
         if (amount < price) revert InvalidAmount();
 
         // Deduct credits
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCreditsToDeduct = amount * creditsPerToken;
 
         // Handle case where USDs credits may be slightly off due to rounding
@@ -313,7 +313,7 @@ contract X402CreditSystem is
         if (amount > balance) revert InvalidAmount();
 
         // Deduct credits
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCreditsToDeduct = amount * creditsPerToken;
 
         if (usdsCreditsToDeduct > _usdsCredits[msg.sender]) {
@@ -351,7 +351,7 @@ contract X402CreditSystem is
         if (amount > balance) revert InvalidAmount();
 
         // Deduct from USDs credits
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCreditsToDeduct = amount * creditsPerToken;
 
         if (usdsCreditsToDeduct > _usdsCredits[msg.sender]) {
@@ -402,7 +402,7 @@ contract X402CreditSystem is
         uint256 usdsCredits = _usdsCredits[user];
         if (usdsCredits == 0) return 0;
 
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         return usdsCredits / creditsPerToken;
     }
 
@@ -531,7 +531,7 @@ contract X402CreditSystem is
         uint256 balance = IERC20(USDS).balanceOf(address(this));
         if (balance < amount) revert InvalidAmount();
 
-        uint256 creditsPerToken = IUSDs(USDS).creditsPerToken();
+        uint256 creditsPerToken = IUSDs(USDS).rebasingCreditsPerToken();
         uint256 usdsCredits = amount * creditsPerToken;
         _usdsCredits[user] += usdsCredits;
 
