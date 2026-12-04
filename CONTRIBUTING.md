@@ -20,8 +20,8 @@ We believe payments should be as easy as HTTP requests, and contributors like yo
 ### Getting Help
 
 - **Discord**: Join our community at [discord.gg/x402](https://discord.gg/x402) for real-time discussions
-- **GitHub Discussions**: Ask questions and share ideas in [Discussions](https://github.com/nirholas/x402/discussions)
-- **GitHub Issues**: Report bugs or request features via [Issues](https://github.com/nirholas/x402/issues)
+- **GitHub Discussions**: Ask questions and share ideas in [Discussions](https://github.com/Sperax/x402/discussions)
+- **GitHub Issues**: Report bugs or request features via [Issues](https://github.com/Sperax/x402/issues)
 - **Twitter/X**: Follow [@x402protocol](https://twitter.com/x402protocol) for updates
 
 ### Code of Conduct
@@ -49,7 +49,7 @@ git clone https://github.com/YOUR_USERNAME/x402.git
 cd x402
 
 # 2. Add upstream remote
-git remote add upstream https://github.com/nirholas/x402.git
+git remote add upstream https://github.com/Sperax/x402.git
 
 # 3. Install dependencies
 pnpm install
@@ -546,7 +546,7 @@ contract PaymentChannelTest is Test {
 
 ### Good First Issues
 
-Look for issues labeled [`good first issue`](https://github.com/nirholas/x402/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22):
+Look for issues labeled [`good first issue`](https://github.com/Sperax/x402/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22):
 
 - Documentation improvements
 - Code comment cleanup
@@ -556,7 +556,7 @@ Look for issues labeled [`good first issue`](https://github.com/nirholas/x402/is
 
 ### Help Wanted Areas
 
-Issues labeled [`help wanted`](https://github.com/nirholas/x402/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22):
+Issues labeled [`help wanted`](https://github.com/Sperax/x402/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22):
 
 - **SDK Enhancements**: Additional chain support, new payment methods
 - **Facilitator Features**: Performance optimization, caching
@@ -633,4 +633,4 @@ By contributing to X402, you agree that your contributions will be licensed unde
 
 Every contribution, no matter how small, makes X402 better. We appreciate your time and effort in helping us build the future of AI payments.
 
-Questions? Join us on [Discord](https://discord.gg/x402) or open a [Discussion](https://github.com/nirholas/x402/discussions)!
+Questions? Join us on [Discord](https://discord.gg/x402) or open a [Discussion](https://github.com/Sperax/x402/discussions)!

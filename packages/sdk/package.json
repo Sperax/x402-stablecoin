@@ -2,7 +2,7 @@
   "name": "@x402/sdk",
   "version": "1.0.0",
   "description": "X402 Payment Protocol SDK for Sperax USDs - Gasless payments, yield tracking, and HTTP 402 handling",
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -84,11 +84,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/x402.git"
+    "url": "https://github.com/Sperax/x402.git"
   },
-  "homepage": "https://github.com/nirholas/x402#readme",
+  "homepage": "https://github.com/Sperax/x402#readme",
   "bugs": {
-    "url": "https://github.com/nirholas/x402/issues"
+    "url": "https://github.com/Sperax/x402/issues"
   },
   "engines": {
     "node": ">=18.0.0"

@@ -31,7 +31,7 @@ FROM node:20-alpine AS production
 LABEL org.opencontainers.image.title="X402 Payment Facilitator"
 LABEL org.opencontainers.image.description="Production payment facilitator for X402 protocol on Arbitrum"
 LABEL org.opencontainers.image.version="1.0.0"
-LABEL org.opencontainers.image.source="https://github.com/nirholas/x402"
+LABEL org.opencontainers.image.source="https://github.com/Sperax/x402"
 
 # Create non-root user
 RUN addgroup -g 1001 -S nodejs && \

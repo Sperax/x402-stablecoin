@@ -24,7 +24,7 @@
     "cli",
     "stablecoin"
   ],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "dependencies": {
     "chalk": "^5.3.0",

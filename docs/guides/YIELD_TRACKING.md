@@ -684,5 +684,5 @@ const transferLogs = await publicClient.getLogs({
 
 - [Sperax USDs Documentation](https://docs.sperax.io/)
 - [USDs Contract on Arbiscan](https://arbiscan.io/address/0xD74f5255D557944cf7Dd0E45FF521520002D5748)
-- [Yield Tracker Source Code](https://github.com/nirholas/x402/tree/main/yield-tracker)
+- [Yield Tracker Source Code](https://github.com/Sperax/x402/tree/main/yield-tracker)
 - [DeFiLlama USDs Stats](https://defillama.com/protocol/sperax)

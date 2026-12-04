@@ -95,7 +95,7 @@ ${theme.muted('Examples:')}
   ${theme.muted('$')} x402 history --limit 5                  ${theme.muted('# Recent transactions')}
   ${theme.muted('$')} x402 config list                        ${theme.muted('# Show configuration')}
 
-${theme.muted('Documentation:')} ${theme.primary('https://github.com/nirholas/x402')}
+${theme.muted('Documentation:')} ${theme.primary('https://github.com/Sperax/x402')}
 `);
 
   return program;

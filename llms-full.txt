@@ -8,10 +8,10 @@ x402-stablecoin is an open-source project by nirholas. x402 payment protocol ena
 
 ## Repository
 
-- URL: https://github.com/nirholas/x402-stablecoin
+- URL: https://github.com/Sperax/x402-stablecoin
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

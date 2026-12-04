@@ -37,7 +37,7 @@ Complete guide for deploying X402 infrastructure to production environments.
 
 ```bash
 # Clone repository
-git clone https://github.com/nirholas/x402.git
+git clone https://github.com/Sperax/x402.git
 cd x402
 
 # Install dependencies

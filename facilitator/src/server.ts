@@ -6,7 +6,7 @@
  * - Gasless EIP-3009 settlements for USDs
  * - Quote generation with HTTP 402 responses
  * 
- * @see https://github.com/nirholas/x402
+ * @see https://github.com/Sperax/x402
  */
 
 import 'dotenv/config';

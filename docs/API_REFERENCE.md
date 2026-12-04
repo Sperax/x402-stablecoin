@@ -2420,7 +2420,7 @@ X402 price="0.01 USDs" chain="arbitrum" recipient="0x742d35Cc6634C0532925a3b844B
 
 ## Support
 
-- **GitHub:** https://github.com/nirholas/x402
+- **GitHub:** https://github.com/Sperax/x402
 - **Documentation:** https://docs.x402.io
 - **Discord:** https://discord.gg/x402
 

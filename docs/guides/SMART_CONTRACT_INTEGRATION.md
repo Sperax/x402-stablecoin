@@ -40,7 +40,7 @@ Before you begin, ensure you have:
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/x402.git
+git clone https://github.com/Sperax/x402.git
 cd x402/contracts
 
 # Install dependencies
@@ -911,7 +911,7 @@ try {
 
 ## Resources
 
-- [X402 Contract Source Code](https://github.com/nirholas/x402/tree/main/contracts)
+- [X402 Contract Source Code](https://github.com/Sperax/x402/tree/main/contracts)
 - [OpenZeppelin Upgrades](https://docs.openzeppelin.com/upgrades)
 - [Foundry Documentation](https://book.getfoundry.sh/)
 - [Arbitrum Developer Docs](https://docs.arbitrum.io/for-devs)

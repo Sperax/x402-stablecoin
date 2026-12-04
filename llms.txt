@@ -4,6 +4,6 @@
 
 ## Links
 
-- Repository: https://github.com/nirholas/x402-stablecoin
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/x402-stablecoin/main/llms-full.txt
+- Repository: https://github.com/Sperax/x402-stablecoin
+- Author: https://github.com/Sperax
+- Full documentation: https://raw.githubusercontent.com/Sperax/x402-stablecoin/main/llms-full.txt

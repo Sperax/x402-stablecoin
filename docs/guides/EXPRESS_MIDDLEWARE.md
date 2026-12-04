@@ -800,4 +800,4 @@ async function verifyWithCache(txHash: string): Promise<boolean> {
 - [X402 SDK Documentation](/docs/API_REFERENCE.md)
 - [Express.js Documentation](https://expressjs.com/)
 - [Arbitrum Documentation](https://docs.arbitrum.io/)
-- [Example Server Code](https://github.com/nirholas/x402/tree/main/facilitator)
+- [Example Server Code](https://github.com/Sperax/x402/tree/main/facilitator)

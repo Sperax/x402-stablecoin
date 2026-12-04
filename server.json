@@ -7,21 +7,21 @@
   "authors": [
     {
       "name": "nich",
-      "url": "https://github.com/nirholas"
+      "url": "https://github.com/Sperax"
     }
   ],
   "repository": {
-    "url": "https://github.com/nirholas/x402-stablecoin",
+    "url": "https://github.com/Sperax/x402-stablecoin",
     "source": "github"
   },
   "version": "1.0.0",
   "links": {
-    "homepage": "https://github.com/nirholas/x402-stablecoin",
-    "bugs": "https://github.com/nirholas/x402-stablecoin/issues"
+    "homepage": "https://github.com/Sperax/x402-stablecoin",
+    "bugs": "https://github.com/Sperax/x402-stablecoin/issues"
   },
   "icons": [
     {
-      "url": "https://raw.githubusercontent.com/nirholas/x402-stablecoin/main/assets/milady.svg",
+      "url": "https://raw.githubusercontent.com/Sperax/x402-stablecoin/main/assets/milady.svg",
       "type": "svg"
     }
   ],

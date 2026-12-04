@@ -20,7 +20,7 @@ export default defineConfig({
   external: ['express'],
   esbuildOptions(options) {
     options.banner = {
-      js: '// @x402/sdk - X402 Payment Protocol SDK\n// https://github.com/nirholas/x402',
+      js: '// @x402/sdk - X402 Payment Protocol SDK\n// https://github.com/Sperax/x402',
     };
   },
 });

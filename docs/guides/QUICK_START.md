@@ -251,7 +251,7 @@ const publicClient = createPublicClient({
 
 ## Resources
 
-- [X402 GitHub Repository](https://github.com/nirholas/x402)
+- [X402 GitHub Repository](https://github.com/Sperax/x402)
 - [API Reference](/docs/API_REFERENCE.md)
 - [Architecture Overview](/docs/ARCHITECTURE.md)
 - [Sperax USDs Documentation](https://docs.sperax.io/)
@@ -262,7 +262,7 @@ const publicClient = createPublicClient({
 ## Getting Help
 
 - **Discord**: Join our [community server](https://discord.gg/x402)
-- **GitHub Issues**: [Report bugs or request features](https://github.com/nirholas/x402/issues)
+- **GitHub Issues**: [Report bugs or request features](https://github.com/Sperax/x402/issues)
 - **Twitter**: Follow [@x402protocol](https://twitter.com/x402protocol) for updates
 
 ---
